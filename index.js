@@ -321,3 +321,12 @@ bot.launch().then(() => {
 // Safe Process Intercept Handlers
 process.once("SIGINT", () => bot.stop("SIGINT"));
 process.once("SIGTERM", () => bot.stop("SIGTERM"));
+// Tiny express/http server tweak to satisfy Render's Web Service port requirements
+const http = require("http");
+const PORT = process.env.PORT || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Bot is running active!");
+}).listen(PORT, () => {
+  console.log(`📡 Port tracking active on port ${PORT}`);
+});
